@@ -85,6 +85,9 @@ def driver_register(request):
     return render(request,'cab/driver_register.html')
 
 def login(request):
+    # The "Logout" button links to this page, so opening it (or logging in as
+    # someone else) clears the old session: id, role and chatbot history.
+    request.session.flush()
     if request.method == 'POST':
         email = request.POST.get('email')
         password = request.POST.get('password')

@@ -30,7 +30,7 @@ def get_coordinates(address):
         'key': API_KEY
     }
     
-    response = requests.get(GEOCODE_URL, params=params)
+    response = requests.get(GEOCODE_URL, params=params, timeout=10)
     result = response.json()
 
     if result['status'] == 'OK':
@@ -55,7 +55,8 @@ def calculate_distance(start_address, stop_address):
     distance = geodesic(start_coords, stop_coords).km  # Distance in kilometers
     return distance
 
-# Example usage (runs only when this file is executed directly)
+# Example usage (only runs when this file is executed directly, not when the
+# website starts; before, it sent a Google Maps request on every startup).
 if __name__ == '__main__':
     start_address = "New York, NY"
     stop_address = "Los Angeles, CA"

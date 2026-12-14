@@ -1,12 +1,17 @@
 from django.urls import path
 from . import views
 from .views import *
+from . import chatbot_views
 
 
 urlpatterns = [
     
     path('',views.index,name='index'),
     path('login/',views.login,name='login'),
+
+    # RAG chatbot
+    path('chatbot/ask/',chatbot_views.chatbot_ask,name='chatbot_ask'),
+    path('chatbot/clear/',chatbot_views.chatbot_clear,name='chatbot_clear'),
     path('user_register/',views.user_register,name='user_register'),
     path('driver_register/',views.driver_register,name='driver_register'),
     path('hostel_register/',views.hostel_register,name='hostel_register'),
