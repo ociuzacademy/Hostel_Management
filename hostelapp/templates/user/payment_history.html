@@ -1,0 +1,115 @@
+{% extends 'userindex.html' %}
+{% block content %}
+
+<style>
+    /* Custom Card Styles */
+    .card {
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffffff, #f8f9fa);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #444;
+        margin-bottom: 1rem;
+    }
+
+    .card p {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 0.3rem;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+        padding: 5px 10px;
+        border-radius: 20px;
+    }
+
+    .icon {
+        font-size: 1.4rem;
+        color: #007bff;
+        margin-right: 0.5rem;
+    }
+
+    .container h2 {
+        font-weight: bold;
+        color: #333;
+        font-size: 2.5rem;
+    }
+
+    .no-bookings {
+        color: #777;
+        font-size: 1.2rem;
+        margin-top: 1rem;
+    }
+
+    /* Gradient Background for Header */
+    .card-header {
+        background: linear-gradient(to right, #007bff, #5e8eff);
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: bold;
+        text-align: center;
+        padding: 0.75rem;
+    }
+
+    .price {
+        font-weight: bold;
+        color: #28a745;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="bg-light text-center p-5 rounded shadow-sm">
+                <h2>Payment History</h2>
+                <br><br>
+                {% if payment %}
+                    <div class="row">
+                        {% for payment in payment %}
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <i class="icon fas fa-receipt"></i>Booking ID: {{ payment.id }}
+                                </div>
+                                <div class="card-body d-flex flex-column justify-content-between">
+                                    <div>
+                                        <p><strong><i class="fas fa-map-marker-alt"></i> Pickup Location:</strong> {{ payment.pickup_location }}</p>
+                                        <p><strong><i class="fas fa-flag"></i> Destination:</strong> {{ payment.destination }}</p>
+                                        <p><strong><i class="far fa-clock"></i> Pickup Time:</strong> {{ payment.pickup_time }}</p>
+                                        <p><strong><i class="far fa-calendar-alt"></i> Booking Date:</strong> {{ payment.booking_date }}</p>
+                                        <p><strong><i class="fas fa-road"></i> Distance:</strong> {{ payment.distance }} km</p>
+                                        <p class="price"><strong>Price:</strong> ₹ {{ payment.price }}</p>
+                                        <p><strong>Status:</strong> 
+                                            <span class="badge {% if payment.status == 'completed' %} bg-success {% elif payment.status == 'pending' %} bg-warning text-dark {% else %} bg-info {% endif %}">
+                                                {{ payment.status|capfirst }}
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-bookings">No payment history found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

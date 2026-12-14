@@ -1,0 +1,36 @@
+{% extends 'hostelindex.html' %}
+
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h2>Feedback</h2>
+                </div>
+                <div class="row g-3">
+                    {% for item in feedback_with_stars %}
+                        <div class="col-12">
+                            <div class="alert alert-info text-start" role="alert">
+                                <p>{{ item.feedback.user.name }}: 
+                                    {{ item.feedback.rating }}.0
+                                    <!-- Display the stars -->
+                                    {% for star in item.stars %}
+                                        {{ star }}
+                                    {% endfor %}
+                                </p>
+                                <p style="text-indent: 2em;">{{ item.feedback.feedback }}</p>
+                                <small>Received on: {{ item.feedback.created_at|date:"F j, Y, g:i a" }}</small>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="col-12">
+                            <p>No feedback to display.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

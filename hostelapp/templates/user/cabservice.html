@@ -1,0 +1,67 @@
+{% extends 'userindex.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Cab Service</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="bg-light text-center p-5">
+                    <div class="heading_container">
+                        <h1>
+                            Cab Service
+                        </h1>
+                    </div>
+                
+                    <form method="POST" action="{% url 'cabservice' %}">    
+                    {% csrf_token %}
+                    
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-12">
+                                <label for="pickUp_location">Pick-up Location</label>
+                                <input type="text" class="form-control border-0" placeholder="Enter Pickup Location" style="height: 55px;" required name="pickup_location">
+                            </div>
+                            <div class="col-12 col-sm-12">
+                                <label for="destination">Destination</label>
+                                <input type="text" class="form-control border-0" placeholder="Your Destination" style="height: 55px;" required name="destination">
+                            </div>
+                            <div class="col-12 col-sm-12">
+                                <label for="pickup_time">Pick-up Time</label>
+                                <input type="datetime-local" class="form-control border-0" placeholder="Your Pickup Time" style="height: 55px;" required name="pickup_time">
+                            </div>
+                            <div class="col-12 col-sm-12">
+                                <label for="num_passenger">Number of Passengers</label>
+                                <input type="number" class="form-control border-0" placeholder="Number of Passengers" style="height: 55px;" name="num_passenger" min="1" value="1">
+                            </div>
+                            <div class="col-12 col-sm-12">
+                                <label for="num_days">Number of Days </label>
+                                <input type="number" class="form-control border-0" placeholder="Number of Days" style="height: 55px;" name="num_days" min="1" value="1">
+                            </div>
+                            <input type="hidden" name="driver_id" value="{{ driver_id }}">  <!-- Correct placement of hidden input -->
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">BOOK CAB</button>
+                            </div>
+                        </div>
+                    </form>
+                 </div>
+                 </div>
+                 </div>   
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+
+{% endblock %}

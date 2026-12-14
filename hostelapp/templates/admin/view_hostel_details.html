@@ -1,0 +1,29 @@
+{% extends 'adminindex.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light p-5">
+                <div class="heading_container text-center">
+                    <h1>{{ hostel.name }}</h1>
+                </div>
+
+                <!-- Hostel Image -->
+                <img src="{{hostel.image.url}}" alt="{{ hostel.name }}" class="img-fluid mb-4" style="width: 100%; height: auto;">
+
+                <div class="hostel-details">
+                    <p><strong>Location:</strong> {{ hostel.location }}</p>
+                    <p><strong>Room Types:</strong> {{ hostel.room_types }}</p>
+                    <p><strong>Facilities:</strong> {{ hostel.facilities }}</p>
+                    <p><strong>Price per Night:</strong> ₹{{ hostel.price_per_night }}</p>
+                    <p><strong>Owner Name:</strong> {{ hostel.owner_name }}</p>
+                    <p><strong>Contact Number:</strong> {{ hostel.contact_number }}</p>
+                    <p><strong>Email:</strong> {{ hostel.email }}</p>
+                    <p><strong>Description:</strong> {{ hostel.description }}</p>
+                    <p><strong>Created at:</strong> {{ hostel.created_at }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

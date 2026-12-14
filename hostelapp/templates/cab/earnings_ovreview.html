@@ -1,0 +1,73 @@
+{% extends 'driverindex.html' %}
+{% block content %}
+
+
+<style>
+    .earnings-card {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+        text-align: center;
+    }
+    .earnings-total {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #007bff;
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="earnings-card">
+                <h3>Total Earnings Overview (Today)</h3>
+                <p id="total-earnings" class="earnings-total">₹0.00</p>
+                <table class="table table-bordered mt-4">
+                    <thead>
+                        <tr>
+                            <th>Pickup Location</th>
+                            <th>Destination</th>
+                            <th>Price (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in earning %}
+                        <tr>
+                            <td>{{ booking.pickup_location }}</td>
+                            <td>{{ booking.destination }}</td>
+                            <td class="booking-price">{{ booking.price }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3">No earnings available for today.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        let totalEarnings = 0;
+
+        // Get all booking price elements
+        const prices = document.querySelectorAll('.booking-price');
+
+        // Sum up all the prices
+        prices.forEach(function(priceElement) {
+            totalEarnings += parseFloat(priceElement.innerText || 0);
+        });
+
+        // Display the total earnings in the designated element
+        const totalEarningsElement = document.getElementById('total-earnings');
+        totalEarningsElement.innerText = '₹' + totalEarnings.toFixed(2);
+    };
+</script>
+    
+
+{% endblock %}

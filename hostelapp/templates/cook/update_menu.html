@@ -1,0 +1,56 @@
+{% extends 'cookindex.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Update Menu Item</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            <label for="meal_name" class="form-label">Meal Name</label>
+                            <input 
+                                type="text" 
+                                id="meal_name" 
+                                name="meal_name" 
+                                class="form-control" 
+                                value="{{ menu_item.meal_name }}" 
+                                placeholder="Enter meal name"
+                                required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="meal_type" class="form-label">Meal Type</label>
+                            <input 
+                                type="text" 
+                                id="meal_type" 
+                                name="meal_type" 
+                                class="form-control" 
+                                value="{{ menu_item.meal_type }}" 
+                                placeholder="Enter meal type"
+                                required>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea 
+                                id="description" 
+                                name="description" 
+                                class="form-control" 
+                                rows="4" 
+                                placeholder="Enter a description (optional)"
+                            >{{ menu_item.description }}</textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success px-4 me-2">Save Changes</button>
+                            <a href="{% url 'cook_menu' %}" class="btn btn-secondary px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,59 @@
+{% extends 'driverindex.html' %}
+
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="bg-light p-5 rounded shadow-sm">
+                <div class="heading_container text-center mb-4">
+                    <h2>Your Assigned Bookings</h2>
+                </div>
+                <table class="table table-striped table-bordered">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Pick-up Location</th>
+                            <th>Destination</th>
+                            <th>Pick-up Time</th>
+                            <th>Number of Passengers</th>
+                            <th>Number of Days</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.pickup_location }}</td>
+                            <td>{{ booking.destination }}</td>
+                            <td>{{ booking.pickup_time }}</td>
+                            <td>{{ booking.num_passenger }}</td>
+                            <td>{{ booking.num_days }}</td>
+                            <td>
+                                {% if booking.status == 'accepted' %}
+                                    <span class="badge bg-success text-white">{{ booking.status }}</span>
+                                {% elif booking.status == 'pending' %}
+                                    <span class="badge bg-warning text-dark">{{ booking.status }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary text-white">{{ booking.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if booking.status == 'accepted' %}
+                                    <a href="{% url 'manage_booking' %}?id={{ booking.id }}" class="btn btn-primary btn-sm">Manage</a>
+                                {% elif booking.status == 'pending' %}
+                                    <div class="d-flex">
+                                        <a href="{% url 'approve_booking' %}?id={{ booking.id }}" class="btn btn-success btn-sm me-3">Accept</a>
+                                        <a href="{% url 'reject_booking' %}?id={{ booking.id }}" class="btn btn-danger btn-sm">Reject</a>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+<!-- <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+</head>
+<body> -->
+{% extends 'index.html' %}
+{% block content %}
+    <h1>Payment Details for Booking #{{ booking.id }}</h1>
+    <p><strong>Start Location:</strong></p>
+    
+    <!-- Add more booking details here as needed -->
+    
+    <form method="POST">
+        {% csrf_token %}
+        <!-- Your payment form fields go here -->
+        <button type="submit">Proceed with Payment</button>
+    </form>
+{% endblock %}
+<!-- </body>
+</html> -->

@@ -1,0 +1,140 @@
+{% extends 'userindex.html' %}
+
+{% block content %}
+<style>
+    /* Container and Card Styling */
+    .card {
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffffff, #f8f9fa);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #444;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .card-text {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 0.5rem;
+    }
+
+    .btn {
+        font-weight: bold;
+        border-radius: 25px;
+        padding: 10px 20px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, #007bff, #0056b3);
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(to right, #0056b3, #004085);
+        color: #fff;
+    }
+
+    .btn-secondary {
+        background: linear-gradient(to right, #6c757d, #495057);
+        border: none;
+        color: #fff;
+    }
+
+    .btn-secondary:hover {
+        background: linear-gradient(to right, #495057, #343a40);
+    }
+
+    /* Vehicle Image Styling */
+    .vehicle-image {
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        max-height: 200px;
+        object-fit: cover;
+    }
+
+    /* Section Heading */
+    .section-heading {
+        font-size: 2.2rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 2rem;
+    }
+
+    .container {
+        margin-top: 3rem;
+    }
+
+    /* Flexbox Styling for Layout */
+    .details-container {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    .details-container .card {
+        flex: 1;
+        margin-left: 20px;
+    }
+
+    .details-container .vehicle-info {
+        max-width: 300px;
+    }
+
+    .details-container .vehicle-info .btn {
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="bg-light text-center p-5 rounded shadow-sm">
+                <h2 class="section-heading">Booking Details</h2>
+
+                <!-- Flexbox Container for Left-Aligned Image and Buttons -->
+                <div class="details-container">
+                    <!-- Vehicle Info and Action Buttons (Left Side) -->
+                    <div class="vehicle-info text-center">
+                        <img src="{{ booking.driver.vehicle_image.url }}" 
+                             alt="Vehicle of {{ booking.driver.firstname }} {{ booking.driver.lastname }}"
+                             class="img-fluid vehicle-image">
+                        <a href="{% url 'user_bookings' %}" class="btn btn-secondary">Back to Bookings</a>
+                        <a href="{% url 'user_driver_feedback' %}?driver_id={{ booking.driver.id }}" class="btn btn-primary">Rate & Review</a>
+                    </div>
+
+                    <!-- Booking Details Card (Right Side) -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Booking Information</h5>
+                            <p class="card-text"><strong>Booking ID:</strong> {{ booking.id }}</p>
+                            <p class="card-text"><strong>Driver:</strong> {{ booking.driver.firstname }} {{ booking.driver.lastname }}</p>
+                            <p class="card-text"><strong>Vehicle:</strong> {{ booking.driver.vehicle_model }} ({{ booking.driver.vehicle_number }})</p>
+                            <p class="card-text"><strong>Pickup Location:</strong> {{ booking.pickup_location }}</p>
+                            <p class="card-text"><strong>Pickup Time:</strong> {{ booking.pickup_time }}</p>
+                            <p class="card-text"><strong>Status:</strong> {{ booking.status|capfirst }}</p>
+                            <p class="card-text"><strong>Rate per KM:</strong> ₹{{ booking.driver.rate_per_km }}</p>
+                            <p class="card-text"><strong>Total Distance:</strong> {{ booking.distance }} KM</p>
+                            <p class="card-text price"><strong>Total Price:</strong> ₹{{ booking.price }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

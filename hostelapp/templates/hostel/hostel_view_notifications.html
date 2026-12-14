@@ -1,0 +1,28 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h2>Your Notifications</h2>
+                </div>
+                <div class="row g-3">
+                    {% for notification in notifications %}
+                        <div class="col-12">
+                            <div class="alert alert-secondary text-start" role="alert">
+                                <p>{{ notification.message }}</p>
+                                <small>Received on: {{ notification.created_at|date:"F j, Y, g:i a" }}</small>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="col-12">
+                            <p>No notifications to display.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

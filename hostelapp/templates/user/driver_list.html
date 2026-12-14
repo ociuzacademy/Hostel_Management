@@ -1,0 +1,51 @@
+{% extends 'userindex.html' %}
+{% block content %}
+
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="bg-light text-center p-5">
+
+                {% if drivers %}
+                <div class="row">
+                    {% for driver in drivers %}
+                    <div class="col-md-4 mb-4 row g-2">
+                        <div class="card">
+                            <!-- <img src="# class="card-img-top" alt="{{ driver.firstname }} {{ driver.lastname }}"> -->
+                            <div class="card-body">
+                                <h5 class="card-title">{{ driver.firstname }} {{ driver.lastname }}</h5>
+                                <!-- <p class="card-text"><strong>Email:</strong> {{ driver.email }}</p> -->
+                                <p class="card-text"><strong>Phone:</strong> {{ driver.phone }}</p>
+                                <p class="card-text"><strong>Vehicle Model:</strong> {{ driver.vehicle_model }}</p>
+                                <!-- <p class="card-text"><strong>Vehicle Number:</strong> {{ driver.vehicle_number }}</p> -->
+                                <!-- <p class="card-text"><strong>License Number:</strong> {{ driver.license_number }}</p> -->
+                                <p class="card-text"><strong>Rate per KM:</strong> ₹{{ driver.rate_per_km }}</p>
+                                <p class="card-text"><strong>Available:</strong>{% if driver.status == 'Available' %}
+                                                                                    Yes
+                                                                                {% else %}
+                                                                                    No
+                                                                                {% endif %}</p>
+                                
+                                <!-- Display the vehicle image -->
+                                <div class="col-md-12 row g-1">
+                                    <!-- <strong>Vehicle Image:</strong><br> -->
+                                    <img src="{{driver.vehicle_image.url}}" class="img-fluid" alt="Vehicle Image of {{ driver.firstname }} {{ driver.lastname }}" style="max-height: 200px;">
+                                <!-- </div> -->
+                                
+                                <a href="{% url 'cabservice' %}?driver_id={{ driver.id }}" class="btn btn-primary">Book Now</a>
+                                <a href="{% url 'driver_details' %}?driver_id={{ driver.id }}" class="btn btn-primary">Details</a>
+                                <a href="{% url 'user_driver_feedback' %}?driver_id={{ driver.id }}" class="btn btn-primary">Rate & Review</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>No drivers available at the moment.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'cookindex.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h2>Manage Menu</h2>
+                </div>
+
+                <!-- Form to add a new menu item -->
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group mb-3">
+                        <label for="meal_name">Meal Name:</label>
+                        <input type="text" name="meal_name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="meal_type">Meal Type:</label>
+                        <select name="meal_type" class="form-control" required>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="description">Description:</label>
+                        <textarea name="description" class="form-control"></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="price">Price:</label>
+                        <input type="number" name="price" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Menu Item</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

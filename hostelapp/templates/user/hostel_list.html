@@ -1,0 +1,38 @@
+{% extends 'userindex.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;"></div>
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h1>
+                        Hostel Listing
+                    </h1>
+                </div>
+
+                {% if hostels %}
+                    <div class="row">
+                        {% for hostel in hostels %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ hostel.name }}</h5>
+                                    <img src="{{hostel.image.url}}" class="card-img-top" alt="{{ hostel.name }}" style="height: 300px; object-fit: cover;">
+                                    <p><strong>Available rooms:</strong> {{ hostel.num_rooms }}</p>
+                                    <p><strong>Location:</strong> {{ hostel.location }}</p>
+                                    <p><strong>Price per Night:</strong> ₹{{ hostel.price_per_night }}</p>
+                                    <a href="{% url 'hostel_details' %}?id={{hostel.id}}" class="btn btn-primary">View Details</a>
+                                    <a href="{% url 'user_hostel_feedback' %}?id={{hostel.id}}" class="btn btn-primary">rate & review</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>No hostels available at the moment.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

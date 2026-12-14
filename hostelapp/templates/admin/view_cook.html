@@ -1,0 +1,59 @@
+{% extends 'adminindex.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h1>
+                        Manage Cook
+                    </h1>
+                </div>
+                    {% if cook %}
+                    <table class="table bg-light  mt-4 ">
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Contact Number</th>
+                                    <th>hostel_id</th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in cook %}
+                                <tr>
+                                    <td>{{ user.name }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{ user.contact_num }}</td>
+                                    <td>{{ user.hostel_id }}</td>
+                                    <td>
+                                        <a href="{% url 'admin_view_menu' %}?id={{ user.id }}" class="btn btn-primary btn-sm">
+                                            View Menu
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p>No cook found.</p>
+                    {% endif %}
+
+                    <!-- {% if messages %}
+                        <ul>
+                            {% for message in messages %}
+                                <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %} -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

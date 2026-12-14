@@ -1,0 +1,89 @@
+{% extends 'driverindex.html' %}
+{% block content %}
+
+<style>
+    /* Form Container Styling */
+    .form-container {
+        background-color: #f8f9fa;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: 2rem auto;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        color: #333;
+    }
+
+    p {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 1rem;
+    }
+
+    strong {
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        display: inline-block;
+        color: #444;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 0.5rem;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        margin-bottom: 1.5rem;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="form-container">
+    <h1>Update Distance for Booking</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p><strong>Pickup Location:</strong> {{ booking.pickup_location }}</p>
+        <p><strong>Destination:</strong> {{ booking.destination }}</p>
+        <p><strong>Driver Rate per km:</strong> {{ booking.driver.rate_per_km }}</p>
+
+        <p>
+            <label for="distance">Enter Distance (in km):</label>
+            <input type="text" id="distance" name="distance" placeholder="e.g., 12.5">
+        </p>
+        <div class="text-center">
+            <button type="submit">Update</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

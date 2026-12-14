@@ -1,0 +1,91 @@
+{% extends 'adminindex.html' %}
+{% block content %}
+<script>
+    // Hide messages after 2 seconds
+    setTimeout(function() {
+        const messageContainer = document.getElementById('message-container');
+        if (messageContainer) {
+            messageContainer.style.transition = 'opacity 0.5s ease';  // Smooth fade-out effect
+            messageContainer.style.opacity = '0';
+            setTimeout(() => messageContainer.style.display = 'none', 500);  // Remove from layout after fade-out
+        }
+    }, 2000);
+</script>
+{% if messages %}
+                    <ul class="list-unstyled" id="message-container" style="margin-top: 1rem;">
+                        {% for message in messages %}
+                            <li class="alert alert-info" style="font-size: 14px; margin-bottom: 10px;">
+                                {{ message }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h1>
+                        Manage Drivers
+                    </h1>
+                </div>
+                    {% if cab %}
+                    <table class="table bg-light  mt-4 ">
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Contact Number</th>
+                                    <th>Location</th>
+                                    <th>Price/km</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>   
+                            </thead>
+                            <tbody>
+                                {% for user in cab %}
+                                <tr>
+                                    <td>{{ user.firstname }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{ user.phone }}</td>
+                                    <td>{{ user.location }}</td>
+                                    <td>{{user.rate_per_km}}</td>
+                                    <td>
+                                            {% if user.is_active %}
+                                                Active
+                                            {% else %}
+                                                Deactivated
+                                            {% endif %}
+                                    </td>
+                                <td>
+                                        {% if user.is_active %}
+                                        <a href="{% url 'admin_activate_driver' %}?id={{ user.id }}" class="btn btn-warning btn-sm">
+                                            Deactivate
+                                        </a>
+                                        {% else %}
+                                            <a href="{% url 'admin_activate_driver' %}?id={{ user.id }}" class="btn btn-primary btn-sm">
+                                                Activate
+                                            </a>
+                                        {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p>No drivers found.</p>
+                    {% endif %}
+
+                    <!-- {% if messages %}
+                        <ul>
+                            {% for message in messages %}
+                                <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %} -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

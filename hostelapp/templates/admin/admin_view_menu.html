@@ -1,0 +1,67 @@
+{% extends 'adminindex.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h1>Menu</h1>
+                </div>
+
+                <!-- Display Messages -->
+                <!-- {% if messages %}
+                    <ul class="list-unstyled">
+                        {% for message in messages %}
+                            <li class="alert alert-info">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %} -->
+
+                <!-- User Table -->
+                {% if menu %}
+                    <table class="table table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Meal_type</th>
+                                <th>Price</th>
+                                <!-- <th>Approved</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in menu %}
+                                <tr>
+                                    <td>{{ i.meal_name }}</td>
+                                    <td>{{ i.meal_type }}</td>
+                                    <!-- <td>{{ i.contact_number }}</td> -->
+                                    <td>{{ i.price }}</td>
+                                    <td>
+                                        <!-- Approve User Action -->
+                                        <!-- {% if user.approved == 'pending' %}
+                                            <a href="{% url 'admin_approve_hostel' %}?id={{ user.id }}" class="btn btn-success btn-sm">
+                                                Approve
+                                            </a>
+                                        {% endif %} -->
+                                        <!-- Activate/Deactivate User Action -->
+                                        <!-- {% if user.is_active %}
+                                            <a href="{% url 'deactivate_user' %}?id={{ user.id }}" class="btn btn-warning btn-sm">
+                                                Deactivate
+                                            </a>
+                                        {% else %}
+                                            <a href="{% url 'activate_user' %}?id={{ user.id }}" class="btn btn-primary btn-sm">
+                                                Activate
+                                            </a>
+                                        {% endif %} -->
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p>No hostels found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

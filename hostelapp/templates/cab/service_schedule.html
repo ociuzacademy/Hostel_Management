@@ -1,0 +1,79 @@
+{% extends 'driverindex.html' %}
+
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light p-5 rounded shadow-sm">
+                <div class="heading_container text-center mb-4">
+                    <h2>Your Service Schedule</h2>
+                </div>
+                <table class="table table-striped table-bordered">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Pick-Up Location</th>
+                            <th>Drop-Off Location</th>
+                            <th>Pick-Up Time</th>
+                            <th>Date</th>
+                            <th>Number of Days</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Actions</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if bookings %}
+                            {% for booking in bookings %}
+                            <tr>
+                                <td>{{ booking.pickup_location }}</td>
+                                <td>{{ booking.destination }}</td>
+                                <td>{{ booking.pickup_time }}</td>
+                                <td>{{ booking.booking_date }}</td>
+                                <td>{{ booking.num_days }}</td>
+                                <td>
+                                    {% if booking.status == 'Pending' %}
+                                        <span class="badge bg-warning text-dark">{{ booking.status }}</span>
+                                    {% elif booking.status == 'Ongoing' %}
+                                        <span class="badge bg-primary text-white">{{ booking.status }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success text-white">{{ booking.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if booking.payment == 'Pending' %}
+                                        <span class="badge bg-danger text-white">{{ booking.payment }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success text-white">{{ booking.payment }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if booking.status == 'Pending' %}
+                                        <form method="POST" action="{% url 'update_booking_status' %}?id={{ booking.id }}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="status" value="Ongoing">
+                                            <button type="submit" class="btn btn-primary btn-sm">Start Ride</button>
+                                        </form>
+                                    {% elif booking.status == 'Ongoing' %}
+                                        <form method="POST" action="{% url 'update_booking_status' %}?id={{ booking.id }}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="status" value="Completed">
+                                            <button type="submit" class="btn btn-success btn-sm">Complete Ride</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center">No scheduled rides</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

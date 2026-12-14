@@ -1,0 +1,89 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+<script>
+    // Hide messages after 2 seconds
+    setTimeout(function() {
+        const messageContainer = document.getElementById('message-container');
+        if (messageContainer) {
+            messageContainer.style.transition = 'opacity 0.5s ease';  // Smooth fade-out effect
+            messageContainer.style.opacity = '0';
+            setTimeout(() => messageContainer.style.display = 'none', 500);  // Remove from layout after fade-out
+        }
+    }, 2000);
+</script>
+
+
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h1></h1>
+                </div>
+
+                <!-- Display Messages -->
+                 
+                {% if messages %}
+                    <ul class="list-unstyled" id="message-container">
+                        {% for message in messages %}
+                            <li class="alert alert-info">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <!-- User Table -->
+                {% if bookings %}
+                    <table class="table table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Room TYPE</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Guests</th>
+                                <th>Booking date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in bookings %}
+                                <tr>
+                                    <td>{{ user.user_name }}</td>
+                                    <td>{{ user.room_type }}</td>
+                                    <td>{{ user.check_in }}</td>
+                                    <td>{{user.check_out}}</td>
+                                    <td>{{user.num_guests}}</td>
+                                    <td>{{user.booking_date}}</td>
+                                    <td>{{user.status}}</td>
+                                    <td>
+                                        <!-- Approve User Action -->
+                                        <!-- {% if user.status != 'approved' %}
+                                            <a href="{% url 'approve_user' %}?id={{ user.id }}" class="btn btn-success btn-sm">
+                                                Approve
+                                            </a>
+                                        {% endif %} -->
+                                        <!-- Activate/Deactivate User Action -->
+                                        {% if user.status == 'Pending' or 'pending' %}
+                                        <a href="{% url 'hostel_accept_booking' %}?id={{ user.id }}" class="btn btn-warning btn-sm">
+                                            Accept
+                                        </a>
+                                        
+                                        {% else %}
+                                            <a href="" class="btn btn-primary btn-sm">
+                                                ...
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p>No users found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

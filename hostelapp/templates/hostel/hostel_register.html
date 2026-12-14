@@ -1,0 +1,64 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5" style="border-radius: 15px;">
+                <div class="heading_container">
+                    <h1>
+                        HOSTEL REGISTRATION
+                    </h1>
+                </div>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-12">
+                            <input type="text" class="form-control border-0" placeholder="Hostel Name" style="height: 55px;" required name="name">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="text" class="form-control border-0" placeholder="Location (City, Area)" style="height: 55px;" required name="location">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <textarea class="form-control border-0" placeholder="Room Types (e.g., Single, Double)" style="height: 100px;" required name="room_types"></textarea>
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="number" class="form-control border-0" placeholder="Number of Rooms" style="height: 55px;" required name="num_rooms">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <textarea class="form-control border-0" placeholder="Facilities (e.g., WiFi, AC, Parking)" style="height: 100px;" required name="facilities"></textarea>
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="number" class="form-control border-0" placeholder="Price Per Night (e.g., 1000)" style="height: 55px;" step="0.01" required name="price_per_night">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="text" class="form-control border-0" placeholder="Owner's Name" style="height: 55px;" required name="owner_name">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="tel" class="form-control border-0" placeholder="Contact Number" style="height: 55px;" required name="contact_number">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="email" class="form-control border-0" placeholder="Email Address" style="height: 55px;" required name="email">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <textarea class="form-control border-0" placeholder="Description (Brief About Hostel)" style="height: 100px;" required name="description"></textarea>
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <label class="form-label">Upload Hostel Image</label>
+                            <input type="file" class="form-control border-0" style="height: 55px;" required name="image">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="password" class="form-control border-0" placeholder="Password" style="height: 55px;" required name="password">
+                        </div>
+                        <div class="col-12 col-sm-12">
+                            <input type="password" class="form-control border-0" placeholder="Confirm Password" style="height: 55px;" required name="cpassword">
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-primary w-100 py-3" type="submit" style="border-radius: 25px;">Register</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

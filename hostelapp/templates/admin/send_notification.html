@@ -1,0 +1,80 @@
+{% extends 'adminindex.html' %}
+{% block content %}
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5">
+                <div class="heading_container">
+                    <h2>Send Notification</h2>
+                </div>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea name="message" class="form-control border-0" rows="3" required placeholder="Notification message"></textarea>
+                        </div>
+                        
+                        <h3 class="mt-4">Select Recipients:</h3>
+                        <div class="col-12 text-start">
+                            <input type="checkbox" name="send_to_all_users" id="send_to_all_users">
+                            <label for="send_to_all_users"> Users</label><br>
+                            <input type="checkbox" name="send_to_all_drivers" id="send_to_all_drivers">
+                            <label for="send_to_all_drivers"> Drivers</label><br>
+                            <input type="checkbox" name="send_to_all_hostels" id="send_to_all_hostels">
+                            <label for="send_to_all_hostels"> Hostels</label><br>
+                            <input type="checkbox" name="send_to_all_cooks" id="send_to_all_cooks">
+                            <label for="send_to_all_cooks"> Cooks</label><br>
+                        </div>
+
+                        <h3 class="mt-4">Or Select Individual Recipients:</h3>
+                        <div class="col-12">
+                            <label for="user" class="form-label">User:</label>
+                            <select name="user" class="form-control border-0" style="height: 55px;">
+                                <option value="">Select User</option>
+                                {% for user in users %}
+                                    <option value="{{ user.id }}">{{ user.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="driver" class="form-label">Driver:</label>
+                            <select name="driver" class="form-control border-0" style="height: 55px;">
+                                <option value="">Select Driver</option>
+                                {% for driver in drivers %}
+                                    <option value="{{ driver.id }}">{{ driver.firstname }} {{ driver.lastname }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="hostel" class="form-label">Hostel:</label>
+                            <select name="hostel" class="form-control border-0" style="height: 55px;">
+                                <option value="">Select Hostel</option>
+                                {% for hostel in hostels %}
+                                    <option value="{{ hostel.id }}">{{ hostel.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="cook" class="form-label">Cook:</label>
+                            <select name="cook" class="form-control border-0" style="height: 55px;">
+                                <option value="">Select Cook</option>
+                                {% for cook in cooks %}
+                                    <option value="{{ cook.id }}">{{ cook.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100 py-3">Send Notification</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

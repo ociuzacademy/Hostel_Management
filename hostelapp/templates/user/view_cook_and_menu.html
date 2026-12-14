@@ -1,0 +1,67 @@
+{% extends 'userindex.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooks and Menus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="text-end">
+            <a href="{% url 'user_cook_feedback' %}?cook_id={{menu.id}}" class="btn btn-primary">Rate & Review</a>
+            </div>
+        
+        {% if hostel %}
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-primary">Cooks and Menus for {{ hostel.name }}</h2>
+                <p class="text-muted">Location: {{ hostel.location }}</p>
+            </div>
+        {% else %}
+            <div class="alert alert-warning text-center">
+                <h2>No hostel information available</h2>
+            </div>
+        {% endif %}
+        
+        {% if error %}
+            <div class="alert alert-danger text-center">{{ error }}</div>
+        {% endif %}
+        
+        {% if cook_menus %}
+            {% for cook, menus in cook_menus.items %}
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">{{ cook.name }}</h4>
+                        <small>Contact: {{ cook.contact_num }}</small>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-semibold">Menus:</h5>
+                        <ul class="list-group list-group-flush">
+                            {% for menu in menus %}
+                                <li class="list-group-item">
+                                    <table>
+                                        <tr>
+                                            <td><strong>{{ menu.meal_name }}</strong> ({{ menu.meal_type }})</td>
+                                        <tr>
+                                        </tr>
+                                            <td><p class="mb-0">{{ menu.description }}</p></td>
+                                        </tr>
+                                    
+                                </table>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info text-center">
+                No cooks or menus available for this hostel.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+{% endblock %}

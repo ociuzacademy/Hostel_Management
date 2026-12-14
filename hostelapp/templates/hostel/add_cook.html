@@ -1,0 +1,171 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+<style>
+    /* Custom Card Styling */
+    .card {
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ffffff, #f8f9fa);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #444;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 1rem;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn {
+        font-weight: bold;
+        border-radius: 25px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, #007bff, #0056b3);
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(to right, #0056b3, #004085);
+        color: #fff;
+    }
+
+    .container {
+        margin-top: 3rem;
+    }
+
+    .heading_container {
+        margin-bottom: 2rem;
+    }
+
+    .heading_container h1 {
+        color: #333;
+        font-size: 2.2rem;
+    }
+
+    .heading_container h2 {
+        color: #333;
+        font-size: 2.2rem;
+    }
+
+    .alert {
+        border-radius: 25px;
+        padding: 10px 20px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .alert-info {
+        background-color: #d1ecf1;
+        color: #0c5460;
+        border-color: #bee5eb;
+    }
+</style>
+
+<script>
+    // Hide messages after 2 seconds
+    setTimeout(function() {
+        const messageContainer = document.getElementById('message-container');
+        if (messageContainer) {
+            messageContainer.style.transition = 'opacity 0.5s ease';  // Smooth fade-out effect
+            messageContainer.style.opacity = '0';
+            setTimeout(() => messageContainer.style.display = 'none', 500);  // Remove from layout after fade-out
+        }
+    }, 2000);
+</script>
+
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light text-center p-5 rounded shadow-sm">
+                <div class="heading_container mb-4">
+                    <h1 class="text-primary">Add Cook</h1>
+                </div>
+                
+                {% if messages %}
+                    <ul class="list-unstyled" id="message-container">
+                        {% for message in messages %}
+                            <li class="alert alert-info">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <!-- Full Name -->
+                            <div class="form-group">
+                                <label for="name" class="font-weight-bold">Full Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+
+                            <!-- Contact Number -->
+                            <div class="form-group">
+                                <label for="contact_num" class="font-weight-bold">Contact Number</label>
+                                <input type="text" class="form-control" id="contact_num" name="contact_num" required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email" class="font-weight-bold">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+
+                            <!-- Experties -->
+                            <div class="form-group">
+                                <label for="experties" class="font-weight-bold">Experties</label>
+                                <input type="text" class="form-control" id="experties" name="experties" required>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group">
+                                <label for="password" class="font-weight-bold">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="proof">proof</label>
+                                <input type="file" class="form-control" style="height: 55px;" required name="proof">
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="form-group mt-4">
+                                <button type="submit" class="btn btn-primary btn-block">Add Cook</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

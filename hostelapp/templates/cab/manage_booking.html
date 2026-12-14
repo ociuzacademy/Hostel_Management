@@ -1,0 +1,78 @@
+{% extends 'driverindex.html' %}
+{% block content %}
+
+<style>
+    /* Custom Styles for Booking Details */
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        background-color: #007bff;
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .card-body p {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .card-body strong {
+        color: #333;
+    }
+
+    .btn {
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    h3 {
+        margin-top: 1.5rem;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            Booking Details
+        </div>
+        <div class="card-body">
+            <p><strong>Pick-up Location:</strong> {{ booking.pickup_location }}</p>
+            <p><strong>Destination:</strong> {{ booking.destination }}</p>
+            <p><strong>Pick-up Time:</strong> {{ booking.pickup_time }}</p>
+            <p><strong>Number of Passengers:</strong> {{ booking.num_passenger }}</p>
+            <p><strong>Number of Days:</strong> {{ booking.num_days }}</p>
+            <p><strong>Status:</strong> 
+                <span class="badge 
+                    {% if booking.status == 'accepted' %} bg-success 
+                    {% elif booking.status == 'In Progress' %} bg-warning text-dark 
+                    {% elif booking.status == 'completed' %} bg-primary 
+                    {% else %} bg-secondary {% endif %}">
+                    {{ booking.status }}
+                </span>
+            </p>
+
+            <h3>Actions</h3>
+            {% if booking.status == 'accepted' %}
+                <a href="{% url 'start_ride' %}?id={{booking.id}}" class="btn btn-primary btn-sm">Start Ride</a>
+                <a href="{% url 'cancel_booking' %}?id={{booking.id}}" class="btn btn-danger btn-sm">Cancel Booking</a>
+            {% elif booking.status == 'In Progress' %}
+                <a href="{% url 'complete_ride' %}?id={{booking.id}}" class="btn btn-success btn-sm">Complete Ride</a>
+                <a href="{% url 'cancel_booking' %}?id={{booking.id}}" class="btn btn-danger btn-sm">Cancel Booking</a>
+            {% else %}
+                <a href="{% url 'update_distance' %}?id={{booking.id}}" class="btn btn-info btn-sm">Update Distance</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

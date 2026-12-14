@@ -1,0 +1,88 @@
+{% extends 'adminindex.html' %}
+{% block content %}
+<script>
+    // Hide messages after 2 seconds
+    setTimeout(function() {
+        const messageContainer = document.getElementById('message-container');
+        if (messageContainer) {
+            messageContainer.style.transition = 'opacity 0.5s ease';  // Smooth fade-out effect
+            messageContainer.style.opacity = '0';
+            setTimeout(() => messageContainer.style.display = 'none', 500);  // Remove from layout after fade-out
+        }
+    }, 2000);
+</script>
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" 
+     style="margin-top: 3rem; max-width: 90%; padding: 3rem; background-color: #f9f9f9; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <div class="bg-light text-center p-5" style="border-radius: 8px;">
+                <div class="heading_container">
+                    <h1 class="display-4" style="font-weight: bold; color: #4a4a4a;">Manage Hostels</h1>
+                </div>
+
+                <!-- Display Messages -->
+                {% if messages %}
+                    <ul class="list-unstyled" id="message-container" style="margin-top: 1rem;">
+                        {% for message in messages %}
+                            <li class="alert alert-info" style="font-size: 14px; margin-bottom: 10px;">
+                                {{ message }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <!-- User Table -->
+                {% if hostel %}
+                    <table class="table table-bordered mt-3" style="border-radius: 8px; border: 1px solid #ddd;">
+                        <thead class="thead-light">
+                            <tr>
+                                <th style="width: 10%;">Image</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Owner Name</th> 
+                                <th>Contact Number</th>
+                                <th>Location</th>
+                                <th style="padding: 10px;">Actions</th> <!-- Padding applied here -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in hostel %}
+                                <tr>
+                                    <td style="width: 10%;">
+                                        <img src="{{ user.image.url }}" alt="Hostel Image" class="img-fluid" style="max-width: 120px; height: auto; border-radius: 5px;">
+                                    </td>
+                                    <td>{{ user.name }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{user.owner_name}}</td>
+                                    <td>{{ user.contact_number }}</td>
+                                    <td>{{ user.location }}</td>
+                                    <td style="padding: 10px;">
+                                            {% if user.is_active %}
+                                                <span class="">Active</span>
+                                            {% else %}
+                                                <span class="">Deactivated</span>
+                                            {% endif %}
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <a href="{% url 'admin_view_hostel_details' %}?id={{user.id}}" class="btn btn-primary btn-sm" style="margin-right: 5px;">View Details</a>
+
+                                        
+                                            {% if user.is_active %}
+                                                <a href="{% url 'admin_deactivate_hostel' %}?id={{ user.id }}" class="btn btn-warning btn-sm" style="margin-left: 5px;">Deactivate</a>
+                                            {% else %}
+                                                <a href="{% url 'admin_activate_hostel' %}?id={{ user.id }}" class="btn btn-primary btn-sm" style="margin-left: 5px;">Activate</a>
+                                            {% endif %}
+                                        
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="text-center" style="font-size: 16px; color: #6c757d;">No hostels found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+<script>
+    // Hide messages after 2 seconds
+    setTimeout(function() {
+        const messageContainer = document.getElementById('message-container');
+        if (messageContainer) {
+            messageContainer.style.transition = 'opacity 0.5s ease';  // Smooth fade-out effect
+            messageContainer.style.opacity = '0';
+            setTimeout(() => messageContainer.style.display = 'none', 500);  // Remove from layout after fade-out
+        }
+    }, 2000);
+    
+</script>
+
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="bg-light text-center p-5 rounded shadow-sm">
+                <div class="heading_container mb-4">
+                    <h1 class="text-primary">Cook Management</h1>
+                </div>
+
+                <!-- Display Messages -->
+                {% if messages %}
+                    <ul class="list-unstyled" id="message-container">
+                        {% for message in messages %}
+                            <li class="alert alert-info">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <!-- Cook Table -->
+                {% if cook %}
+                    <div class="table-responsive mt-4">
+                        <table class="table table-bordered table-striped">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Contact Number</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in cook %}
+                                    <tr>
+                                        <td>{{ user.name }}</td>
+                                        <td>{{ user.email }}</td>
+                                        <td>{{ user.contact_num }}</td>
+                                        <td>
+                                            {% if user.is_active %}
+                                                <span class="badge badge-success">Active</span>
+                                            {% else %}
+                                                <span class="badge badge-danger">Deactivated</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if user.is_active %}
+                                                <a href="{% url 'hostel_deactivate_cook' %}?id={{ user.id }}" class="btn btn-warning btn-sm">
+                                                    Deactivate
+                                                </a>
+                                            {% else %}
+                                                <a href="{% url 'hostel_activate_cook' %}?id={{ user.id }}" class="btn btn-primary btn-sm">
+                                                    Activate
+                                                </a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="mt-4">No cooks found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
